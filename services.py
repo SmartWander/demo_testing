@@ -32,5 +32,5 @@ def delete_task(db: Session, task_id: int):
     db.commit()
     return task
 
-def filter_tasks(db: Session, status: str):
+def filter_tasks(db: Session):
     return db.query(models.Task).filter(models.Task.status == status).all()
