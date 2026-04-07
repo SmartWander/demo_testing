@@ -34,3 +34,9 @@ def delete_task(db: Session, task_id: int):
 
 def filter_tasks(db: Session, status: str):
     return db.query(models.Task).filter(models.Task.status == status).all()
+
+def unsafe_update(db: Session, task_id: int):
+    task = db.query(models.Task).filter(models.Task.id == task_id).first()
+    task.status = "done"
+    db.commit()
+    return task
